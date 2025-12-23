@@ -9,7 +9,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -33,11 +32,6 @@ public class registrationStepDefs {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
-    private void waitAndClick(WebDriver driver, By locator) {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(3));
-        Objects.requireNonNull(wait.until(ExpectedConditions.visibilityOfElementLocated(locator))).click();
-    }
-
     WebDriver driver;
 
     @After
@@ -48,15 +42,7 @@ public class registrationStepDefs {
     @Given("I am on the web page {string} in the {}")
     public void iAmOnTheWebPageInThe(String url, String browser) {
         switch (browser) {
-            case "Chrome" -> {
-                ChromeOptions options = new ChromeOptions();
-//                options.addArguments("--remote-allow-origins=*"); // Löser ofta kommunikationsproblem
-//                options.addArguments("--incognito");
-//                options.addArguments("--headless=new");
-//                options.addArguments("--disable-gpu");
-//                options.addArguments("--no-sandbox");
-                driver = new ChromeDriver(options);
-            }
+            case "Chrome" -> driver = new ChromeDriver();
             case "Firefox" -> driver = new FirefoxDriver();
             case "Edge" -> driver = new EdgeDriver();
         }
